@@ -164,7 +164,7 @@ func run(c *cli.Context) error {
 	} else if plugin.Config.Token != "" {
 		client, err = gcsClientWithToken(plugin.Config.Token)
 		if err != nil {
-			return err
+			return errors.Wrap(err, " tokennn value is "+plugin.Config.Token+" json key is "+c.String("json-key"))
 		}
 	} else if c.String("json-key") != "" {
 		err := os.MkdirAll(os.TempDir(), 0600)
